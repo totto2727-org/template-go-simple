@@ -5,7 +5,4 @@ run:
 
 formatters:
   enable:
-    - gofmt
-  settings:
-    gofmt:
-      simplify: false
+    - goimports
