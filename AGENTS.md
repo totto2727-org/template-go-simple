@@ -60,6 +60,7 @@ Do not create `CLAUDE.md`.
 Customize `README_TEMPLATE.md` for the actual user-facing features, usage, prerequisites, supported installation methods, and public API.
 Keep the supported Go/Nix execution, installation, and declarative overlay setup paths as alternatives, stating that only one setup method is required.
 Customize `AGENTS_TEMPLATE.md` for the actual file layout, development commands, boundaries, and project-specific rules.
+Keep the lint policy change procedure in the generated project's `AGENTS.md`.
 Use the [share-artifact README specification](https://raw.githubusercontent.com/totto2727-org/agent/refs/heads/main/plugins/totto2727-coding/skills/share-artifact/readme/spec.md) and [AGENTS specification](https://raw.githubusercontent.com/totto2727-org/agent/refs/heads/main/plugins/totto2727-coding/skills/share-artifact/agents/spec.md) for these copied-project documents and retain their provenance footers.
 Remove placeholder guidance, unsupported setup methods, and template initialization instructions, and choose one complete README API mode.
 The template's root documents intentionally serve only as an entry point and initialization guide, rather than adopting the copied project's README/AGENTS structure.
@@ -80,7 +81,8 @@ Do not publish releases or enable publishing workflows until the user has author
 
 ### 5. Validate and hand off
 
-Run `just ci` inside `nix develop` to check formatting and lint, build the command, and run the tests with the race detector.
+Run `just ci` inside `nix develop` to validate `.golangci.yml`, check formatting and lint, build the command, and run the tests with the race detector.
+If initialization changes `.golangci.yml` or the `golangci-lint` version, follow the lint policy change procedure in the generated project's `AGENTS.md`.
 Use Just recipes for Go formatting, linting, build, test, and source execution.
 Nix package builds are not part of normal CI or required initialization validation, and must not be added to the Just CI task graph.
 Review the final documents for remaining placeholders, obsolete template file references, and valid links, then run `git diff --check` and commit the initialized project.

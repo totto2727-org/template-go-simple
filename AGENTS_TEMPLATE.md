@@ -27,13 +27,21 @@ Replace the sample paths with the initialized project's actual source and test l
 
 - `nix develop` — Enter the pinned development environment.
 - `just fix` — Format Go source and apply supported lint fixes.
-- `just check` — Verify formatting and lint findings.
+- `just check`: Validate `.golangci.yml` and check Go formatting and lint.
 - `just build` — Build the Go command.
 - `just test` — Run Go tests with the race detector.
 - `just run` — Run the command from source.
 - `just ci` — Run Go check, build, and test tasks without Nix package validation.
 - `nix build .#project` — Build the optional Nix package independently.
 - `nix run .` — Run the optional Nix package independently.
+
+### Lint policy changes
+
+When you change `.golangci.yml` or update `golangci-lint`, enter `nix develop .#ci` from the repository root of each revision.
+
+1. Run `GL_DEBUG=staticcheck just check` on the base revision.
+2. Run `just fix` on the changed revision and review any source edits.
+3. Run `GL_DEBUG=staticcheck just check` on the changed revision. Compare the `Enabled by config checks` lines with the base revision. Correct unintended differences and record the intended changes in the pull request.
 
 ## Architecture
 

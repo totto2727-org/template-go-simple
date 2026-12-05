@@ -8,6 +8,7 @@ fix:
     golangci-lint run --fix ./...
 
 check:
+    golangci-lint config verify --config .golangci.yml
     golangci-lint fmt --diff
     golangci-lint run ./...
 

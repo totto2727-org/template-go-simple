@@ -21,6 +21,8 @@ jobs:
         with:
           dev-shell: ci
       - name: Verify Go module
+        env:
+          GL_DEBUG: staticcheck
         run: |
           eval "$(nix print-dev-env "$GITHUB_WORKSPACE#ci")"
           just ci
