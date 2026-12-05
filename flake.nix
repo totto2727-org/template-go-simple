@@ -40,17 +40,16 @@
         system:
         let
           pkgs = mkPkgs system;
+          checkTools = [
+            pkgs.go
+            pkgs.golangci-lint
+            pkgs.just
+          ];
         in
-        rec {
-          ci = default.overrideAttrs (_: {
-            shellHook = "";
-          });
+        {
+          ci = pkgs.mkShell { packages = checkTools; };
           default = pkgs.mkShell {
-            packages = [
-              pkgs.go
-              pkgs.golangci-lint
-              pkgs.just
-            ];
+            packages = checkTools ++ [ pkgs.gopls ];
             shellHook = ''
               # Enable Git Hook
               vp config
