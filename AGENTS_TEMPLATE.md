@@ -58,7 +58,7 @@ Replace the sample paths with the initialized project's actual source and test l
 ## Development tools
 
 - **Go**: Builds, tests, and runs the command-line application.
-- **golangci-lint**: Checks Go source and formats it with `gofmt` and `goimports`.
+- **golangci-lint**: Checks Go source and uses `goimports` to format code and organize imports.
 - **gopls**: Provides Go language features for editors in the local Nix shell. CI does not use it.
 - **Just**: Defines the Go development task surface.
 - **Nix flakes**: Pin the development toolchain and optionally build and expose the package and overlay.
