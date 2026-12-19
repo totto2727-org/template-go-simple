@@ -22,7 +22,7 @@ Hello, world!
 
 ## Setup
 
-Document the supported paths. For applications, include Run, Install, and declarative Nix setup when available. For libraries, include dependency setup only.
+Choose one method. Remove unsupported paths before publishing.
 
 ### Run without installing
 
@@ -84,5 +84,3 @@ For repository structure and development commands, see [AGENTS.md](./AGENTS.md).
 ## License
 
 [MIT](./LICENSE)
-
-_This README was generated from the [share-artifact skill](https://raw.githubusercontent.com/totto2727-org/agent/refs/heads/main/plugins/totto2727-coding/skills/share-artifact/SKILL.md) and [README template](https://raw.githubusercontent.com/totto2727-org/agent/refs/heads/main/plugins/totto2727-coding/skills/share-artifact/readme/template.md)._
